@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Exam.ViewModels"
+        xmlns:views="using:Exam.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="1040"
+        d:DesignHeight="700"
+        x:Class="Exam.MainWindow"
+        Title="Лавка «Матье»"
+        Width="1040"
+        Height="700"
+        MinWidth="1040"
+        MinHeight="700"
+        MaxWidth="1040"
+        MaxHeight="700"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="#e8eaed"
+        Icon="/Assets/Logo.ico">
+  <DockPanel>
+    <Border DockPanel.Dock="Top"
+            Height="44"
+            Background="#2b2d31"
+            PointerPressed="TitleBar_OnPointerPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <StackPanel Orientation="Horizontal"
+                    Spacing="10"
+                    VerticalAlignment="Center"
+                    Margin="12,0,8,0">
+          <Image Height="26"
+                 Width="26"
+                 Source="/Assets/Logo.png" />
+          <TextBlock Text="Лавка «Матье» — запись на услуги"
+                     VerticalAlignment="Center"
+                     Foreground="White"
+                     FontWeight="SemiBold" />
+        </StackPanel>
+        <Border Grid.Column="1" Background="Transparent" />
+        <Button Grid.Column="2"
+                Content="—"
+                Width="48"
+                Height="32"
+                Margin="0,6"
+                Foreground="White"
+                Background="Transparent"
+                Click="Minimize_Click"
+                ToolTip.Tip="Свернуть" />
+        <Button Grid.Column="3"
+                Content="✕"
+                Width="48"
+                Height="32"
+                Margin="0,6,8,6"
+                Foreground="White"
+                Background="Transparent"
+                Click="Close_Click"
+                ToolTip.Tip="Закрыть" />
+      </Grid>
+    </Border>
+
+    <Border Background="#ffffff" Padding="0">
+      <ContentControl Content="{Binding CurrentContent}">
+        <ContentControl.DataTemplates>
+          <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+            <views:LoginView />
+          </DataTemplate>
+          <DataTemplate DataType="{x:Type vm:ServicesPageViewModel}">
+            <views:ServicesPage />
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+    </Border>
+  </DockPanel>
+</Window>

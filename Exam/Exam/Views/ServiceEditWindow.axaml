@@ -1,0 +1,97 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="using:Exam.Converters"
+        x:Class="Exam.Views.ServiceEditWindow"
+        Title="{Binding Title}"
+        Width="520"
+        Height="720"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#ffffff"
+        Opened="Window_OnOpened">
+  <Window.Resources>
+    <conv:AvaresUriToImageConverter x:Key="ImgConv" />
+  </Window.Resources>
+  <DockPanel Margin="20">
+    <StackPanel DockPanel.Dock="Bottom"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Spacing="10"
+                Margin="0,16,0,0">
+      <Button Content="Отмена"
+              MinWidth="110"
+              Click="Cancel_Click" />
+      <Button Content="Сохранить"
+              MinWidth="110"
+              Click="Save_Click"
+              IsDefault="True" />
+    </StackPanel>
+
+    <ScrollViewer>
+      <StackPanel Spacing="10">
+        <TextBlock Text="{Binding Title}"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   Foreground="#1a1d24" />
+        <TextBox Watermark="Название"
+                 Text="{Binding Name}" />
+        <TextBox Watermark="Описание"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 MinHeight="96"
+                 Text="{Binding Description}" />
+        <TextBlock Text="Коллекция" Foreground="#4a5568" />
+        <ComboBox ItemsSource="{Binding Collections}"
+                  SelectedItem="{Binding SelectedCollection}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding Name}" Foreground="#1a1d24" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Text="Цена (₽)" Foreground="#4a5568" />
+        <NumericUpDown Minimum="0"
+                       Increment="100"
+                       FormatString="N0"
+                       Value="{Binding Price}" />
+        <TextBlock Text="Длительность (мин)" Foreground="#4a5568" />
+        <NumericUpDown Minimum="5"
+                       Maximum="600"
+                       Increment="5"
+                       Value="{Binding DurationMinutes}" />
+        <CheckBox Content="Связано с праздником"
+                  IsChecked="{Binding IsHolidayRelated}" />
+        <CheckBox Content="Косплей / кастомизация"
+                  IsChecked="{Binding IsCosplayRelated}" />
+
+        <Separator Margin="0,8,0,4" />
+
+        <TextBlock Text="Фото услуги"
+                   FontWeight="SemiBold"
+                   Foreground="#1a1d24" />
+        <TextBlock Text="Файл сохраняется в «Ресурсы/pr/кастом» или «.../косплей» в зависимости от галочки выше."
+                   FontSize="11"
+                   Foreground="#4a5568"
+                   TextWrapping="Wrap" />
+        <Border BorderBrush="#d0d5dd"
+                BorderThickness="1"
+                Background="#f7f7f7"
+                Height="160"
+                CornerRadius="4">
+          <Image Stretch="Uniform"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 Source="{Binding PhotoPreviewFullPath, Converter={StaticResource ImgConv}}" />
+        </Border>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Content="Выбрать фото…"
+                  Command="{Binding PickPhotoCommand}"
+                  Foreground="#1a1d24" />
+          <Button Content="Убрать фото"
+                  Command="{Binding ClearPhotoCommand}"
+                  Foreground="#1a1d24" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

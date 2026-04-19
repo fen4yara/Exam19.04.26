@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Exam.Views.LoginView"
+             Background="Transparent">
+  <Border Padding="40" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <StackPanel Width="420" Spacing="12">
+      <Image Height="72" Stretch="Uniform"
+             Source="/Assets/Logo.png"
+             HorizontalAlignment="Center" />
+      <TextBlock Text="Вход — лавка «Матье»"
+                 FontSize="22"
+                 Foreground="#1a1d24"
+                 HorizontalAlignment="Center" />
+      <TextBlock Text="Демо: mod@matye.local / Admin123!"
+                 Foreground="#4a5568"
+                 HorizontalAlignment="Center"
+                 TextWrapping="Wrap"
+                 TextAlignment="Center" />
+      <TextBox Watermark="Email" Text="{Binding Email}" />
+      <TextBox Watermark="Пароль" PasswordChar="*" Text="{Binding Password}" />
+      <TextBlock Text="{Binding ErrorMessage}"
+                 Foreground="#ff6b6b"
+                 IsVisible="{Binding HasError}"
+                 TextWrapping="Wrap" />
+      <Button Content="Войти"
+              HorizontalAlignment="Stretch"
+              Command="{Binding LoginCommand}"
+              MinHeight="36" />
+    </StackPanel>
+  </Border>
+</UserControl>
